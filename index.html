@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>port-cheat</title>
+  <style>
+    :root { --bg:#0d1117; --card:#161b22; --fg:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --border:#30363d; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--fg); padding:32px 16px; }
+    main { max-width:680px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; }
+    h1 { margin:0 0 6px; font-size:1.45rem; }
+    p { margin:0 0 18px; color:var(--muted); }
+    label { display:flex; flex-direction:column; gap:6px; margin-bottom:12px; font-size:0.86rem; color:var(--muted); }
+    input, textarea { background:var(--bg); color:var(--fg); border:1px solid var(--border); border-radius:8px; padding:9px 10px; font-size:0.95rem; font-family:inherit; }
+    button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:8px 14px; font-weight:600; cursor:pointer; margin-bottom:12px; }
+    pre { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:14px; overflow:auto; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>port-cheat</h1>
+    <p>Searchable common TCP/UDP service port reference card</p>
+    <label>Filter Port or Service<input id="q" value="443" /></label><pre id="out"></pre>
+  </main>
+  <script>
+    const ports=[[22,'SSH'],[53,'DNS'],[80,'HTTP'],[443,'HTTPS'],[5432,'PostgreSQL'],[6379,'Redis'],[8080,'HTTP Alt'],[1080,'SOCKS5'],[3306,'MySQL'],[27017,'MongoDB']];function go(){const s=q.value.toLowerCase();out.textContent=ports.filter(p=>String(p[0]).includes(s)||p[1].toLowerCase().includes(s)).map(p=>`${p[0]} — ${p[1]}`).join('\n')||'No match';}q.oninput=go;go();
+  </script>
+</body>
+</html>
